@@ -1,9 +1,9 @@
-# Software-Defined Vehicle (SDV) – Vehicle Signal Simulation and Validation
+# 🚗Software-Defined Vehicle (SDV) – Vehicle Signal Simulation and Validation
 
 ## Overview
 Built a software-defined vehicle simulation platform with signal services, OTA update flows, diagnostics, and CI-driven safety validation
 
-This SDV project series demonstrates:
+### This SDV project series demonstrates:
 - A signal publisher (speed, RPM, battery)
 - A consumer (ADAS / monitoring service)
 - Validation & fault injection
@@ -11,7 +11,7 @@ This SDV project series demonstrates:
 - Test-driven development
 - Automation and Mocking
 
-The Vehicle Signal Service focuses on:
+### The Vehicle Signal Service focuses on:
 - Signal definitions (speed, brake, gear, battery)
 - CAN-like message simulation (no hardware)
 - Signal decoder / encoder
@@ -41,6 +41,7 @@ SDVProjects/
     │   │   validator.py
     │   │   can_bus.py
     │   │   message.py
+    │   │   signal_service.py
     │
     └───tests
         │   test_processor.py
@@ -48,16 +49,30 @@ SDVProjects/
         │   test_signals.py
         │   test_validator.py
         │   test_can_bus.py
-        │   test_.py
+        │   test_signal_service.py
 ```
 
 
 ## Vehicle State Machine Diagram
 
-### Vehical Signal Validator Logic
+### Vehicle Signal Validator Logic
 ```
 Vehicle Signals  →  Validator  →  State Processor  →  Vehicle State
 ```
+
+### SDV Architecture Layers 
+```
+Apps / Cloud / HMI Features
+        ↕
+Vehicle State / Domain Logic
+        ↕
+Signal Abstraction Layer
+        ↕
+CAN Message 
+        ↕
+CAN Bus / Vehicle Network
+```
+
 ### CAN Message Simulation
 ```
 - Message ID 0x100
